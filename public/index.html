@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciudades del Mundo</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/picnic">
+    <style>
+      [v-cloak] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app" v-cloak>
+      <header>
+        <nav>
+          <a href="#/ciudades" class="brand">
+            <span>Ciudades del Mundo</span>
+          </a>
+          <div class="menu">
+            <a href="#/ciudades">Ciudades</a>
+          </div>
+        </nav>
+      </header>
+
+      <main style="padding: 5rem 1rem 2rem;">
+        <p v-if="error">{{ error }}</p>
+
+        <section v-if="vista === 'ciudades'">
+          <h1>Lista de Ciudades</h1>
+          <p>
+            <button type="button" @click="navegar('ciudades/nueva')">
+              Nueva ciudad
+            </button>
+          </p>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Habitantes</th>
+                  <th>País</th>
+                  <th>Imagen</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="ciudad in ciudades" :key="ciudad.ID">
+                  <td>{{ ciudad.ID }}</td>
+                  <td>{{ ciudad.NOMBRE }}</td>
+                  <td>{{ ciudad.HABITANTES }}</td>
+                  <td>{{ ciudad.PAIS }}</td>
+                  <td>
+                    <img
+                      :src="imagenCiudad(ciudad.IMAGEN)"
+                      :alt="'Imagen de ' + ciudad.NOMBRE"
+                      @error="usarImagenPorDefecto"
+                      width="70"
+                    >
+                  </td>
+                  <td>
+                    <button type="button" @click="modificarCiudad(ciudad.ID)">
+                      Modificar
+                    </button>
+                    <button type="button" @click="eliminarCiudad(ciudad.ID)" class="error">
+                      Eliminar
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section v-else-if="vista === 'nueva-ciudad'">
+          <h1>Nueva Ciudad</h1>
+          <form @submit.prevent="guardarNuevaCiudad">
+            <label>
+              Nombre
+              <input type="text" v-model="formulario.NOMBRE" required>
+            </label>
+            <label>
+              Habitantes
+              <input type="number" v-model.number="formulario.HABITANTES" required>
+            </label>
+            <label>
+              País
+              <input type="text" v-model="formulario.PAIS" required>
+            </label>
+            <label>
+              Imagen
+              <input
+                type="text"
+                v-model="formulario.IMAGEN"
+                placeholder="default.svg o https://..."
+              >
+            </label>
+            <button type="submit">Guardar</button>
+            <button type="button" @click="navegar('ciudades')" class="warning">Cancelar</button>
+          </form>
+        </section>
+
+        <section v-else-if="vista === 'modificar-ciudad'">
+          <h1>Modificar Ciudad</h1>
+          <form @submit.prevent="guardarCambios">
+            <label>
+              Nombre
+              <input type="text" v-model="formulario.NOMBRE" required>
+            </label>
+            <label>
+              Habitantes
+              <input type="number" v-model.number="formulario.HABITANTES" required>
+            </label>
+            <label>
+              País
+              <input type="text" v-model="formulario.PAIS" required>
+            </label>
+            <label>
+              Imagen
+              <input
+                type="text"
+                v-model="formulario.IMAGEN"
+                placeholder="default.svg o https://..."
+              >
+            </label>
+            <button type="submit">Guardar cambios</button>
+            <button type="button" @click="navegar('ciudades')" class="warning">Cancelar</button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="js/spa.js"></script>
+  </body>
+</html>
